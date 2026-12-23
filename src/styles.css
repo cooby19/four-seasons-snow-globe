@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --ink: #e8effc;
+  --muted: #a9b9d8;
+  --amber: #ffc877;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: #02050f; transition: background .6s ease; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+main { position: fixed; inset: 0; color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.stage { position: absolute !important; inset: 0; opacity: 0; transition: opacity .45s ease; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.stage canvas { touch-action: none; }
+.ready .stage { opacity: 1; transition-duration: 1.2s; }
+
+.controls {
+  position: absolute; inset: auto 0 0; pointer-events: none;
+  display: grid; justify-items: center; gap: 10px;
+  padding: 0 16px max(22px, env(safe-area-inset-bottom));
+}
+.controls p { margin: 0; font-size: 13px; color: var(--muted); text-align: center; text-shadow: 0 1px 6px #000a, 0 0 2px #0008; }
+.shake {
+  pointer-events: auto; touch-action: manipulation; cursor: pointer;
+  min-height: 48px; padding: 0 30px; border-radius: 24px;
+  font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: .06em;
+  color: #2b1705; background: var(--amber); border: 0;
+  box-shadow: 0 6px 24px #ff9d3c40, inset 0 1px 0 #fff8;
+  transition: transform .15s ease, background .15s ease;
+}
+.shake:hover { background: var(--amber-hover); }
+.shake:active { transform: scale(.95); }
+.stage:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.shake:focus-visible, .quality select:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.quality {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+  display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); text-shadow: 0 1px 5px #000c;
+}
+.quality select {
+  min-height: 40px; padding: 0 10px; border-radius: 10px; font: inherit; color: var(--ink);
+  background: #0b1730b3; border: 1px solid #ffffff24;
+}
+.seasons {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left));
+  display: flex; margin: 0; padding: 3px; border-radius: 12px; border: 1px solid #ffffff24; background: #0b1730b3;
+}
+.seasons legend, .seasons input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seasons label { cursor: pointer; touch-action: manipulation; }
+.seasons span {
+  display: grid; place-content: center; width: 40px; height: 34px; border-radius: 9px;
+  font-size: 15px; transition: background .2s ease, color .2s ease;
+}
+.seasons label:hover span { background: #ffffff1f; }
+.seasons input:checked + span { color: #2b1705; background: var(--amber); font-weight: 600; }
+.seasons input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* iOS 聚焦小於 16px 的表單元件會自動放大頁面 */
+@media (pointer: coarse) { .quality select { font-size: 16px; } }
+.fallback { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 24px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 400px) {
+  .quality { gap: 5px; }
+  .seasons span { width: 34px; }
+}
+@media (max-height: 480px) {
+  .controls { inset: auto 0 0 auto; justify-items: end; padding-right: max(16px, env(safe-area-inset-right)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, .stage, .ready .stage, .shake, .seasons span { transition: none; }
+}
